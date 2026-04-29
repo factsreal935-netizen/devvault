@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevVault Pro | The Elite Developer Directory</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a]">
+
+    <!-- High-End Navbar -->
+    <nav class="sticky top-0 z-50 glass border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
+                    <span class="text-white font-black">D</span>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight">DEV<span class="text-indigo-600">VAULT</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-semibold text-sm text-gray-500">
+                <span class="text-indigo-600 cursor-pointer">Directory</span>
+                <span class="hover:text-indigo-600 cursor-pointer transition">Submit Tool</span>
+                <span class="hover:text-indigo-600 cursor-pointer transition">Advertise</span>
+            </div>
+            <a href="https://flippa.com" class="bg-gray-900 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-indigo-600 transition shadow-xl">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Visual Hero -->
+    <section class="py-24 px-6 text-center bg-white border-b border-gray-100">
+        <span class="bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">Curated for 2026</span>
+        <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter">The World's Best <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Free Tools.</span></h1>
+        <p class="max-w-2xl mx-auto text-gray-500 text-lg md:text-xl leading-relaxed">Stop wasting $100s on monthly subscriptions. We've vetted the best free alternatives for your workflow.</p>
+        
+        <!-- Premium Search Bar -->
+        <div class="mt-10 max-w-xl mx-auto relative">
+            <input type="text" id="searchInput" onkeyup="searchTools()" placeholder="Search from 150+ verified tools..." 
+            class="w-full pl-14 pr-6 py-5 rounded-2xl border-0 bg-gray-100 focus:ring-2 focus:ring-indigo-600 transition shadow-inner">
+            <span class="absolute left-6 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+        <div id="toolGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </main>
+
+    <script>
+        const tools = [
+            { name: "Unsplash", cat: "Graphics", desc: "Access 3M+ high-resolution stock photos absolutely free.", link: "https://unsplash.com", icon: "📸" },
+            { name: "Figma", cat: "UI/UX", desc: "The gold standard in collaborative interface design tools.", link: "https://figma.com", icon: "🎨" },
+            { name: "Claude 3", cat: "Artificial Intelligence", desc: "Superior AI logic for complex coding and writing tasks.", link: "https://claude.ai", icon: "🤖" },
+            { name: "Vercel", cat: "Cloud Hosting", desc: "Deploy your web projects in seconds with global scale.", link: "https://vercel.com", icon: "🚀" },
+            { name: "Lucide", cat: "Assets", desc: "Thousands of clean, consistent icons for your projects.", link: "https://lucide.dev", icon: "⭐" },
+            { name: "Notion", cat: "Workflow", desc: "The all-in-one workspace for notes, tasks, and data.", link: "https://notion.so", icon: "📝" }
+        ];
+
+        function displayTools(items) {
+            document.getElementById('toolGrid').innerHTML = items.map(t => `
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 card-hover transition duration-300">
+                    <div class="text-3xl mb-4">${t.icon}</div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${t.cat}</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2">${t.name}</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">${t.desc}</p>
+                    <a href="${t.link}" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 bg-gray-50 text-gray-900 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">
+                        Get It Now <span>→</span>
+                    </a>
+                </div>`).join('');
+        }
+
+        function searchTools() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            displayTools(tools.filter(t => t.name.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)));
+        }
+
+        displayTools(tools);
+    </script>
+</body>
+</html>
